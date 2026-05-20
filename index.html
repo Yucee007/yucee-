@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Zeno • Just a lil boi</title>
+  <meta name="description" content="Zeno's lil boi digital business card. Vibing online, posting random vibes on X." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lilYellow: {
+              50:  "#fffbe6",
+              100: "#fff3bf",
+              200: "#ffe58a",
+              300: "#ffd84a",
+              400: "#ffc92e",
+              500: "#ffbf00",
+            }
+          },
+          boxShadow: {
+            lilGlow: "0 0 25px rgba(255, 203, 0, 0.35), 0 0 60px rgba(255, 203, 0, 0.18)",
+            lilGlowStrong: "0 0 30px rgba(255, 203, 0, 0.45), 0 0 90px rgba(255, 203, 0, 0.22)",
+          },
+          keyframes: {
+            bob: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-8px)" }
+            },
+            shimmer: {
+              "0%": { backgroundPosition: "0% 50%" },
+              "100%": { backgroundPosition: "100% 50%" }
+            },
+            sparklePop: {
+              "0%": { transform: "translateY(6px) scale(0.8)", opacity: 0 },
+              "20%": { opacity: 1 },
+              "100%": { transform: "translateY(-18px) scale(1.1)", opacity: 0 }
+            }
+          },
+          animation: {
+            bob: "bob 3s ease-in-out infinite",
+            shimmer: "shimmer 2.2s linear infinite",
+            sparklePop: "sparklePop 900ms ease-out both"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .teddy-float { animation: bob 3s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .teddy-float { animation: none !important; }
+    }
+
+    .lil-focus:focus-visible {
+      outline: 2px solid rgba(255, 203, 0, 0.55);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px rgba(255, 203, 0, 0.12);
+    }
+  </style>
+</head>
+
+<body class="bg-[#111111] text-zinc-100 antialiased">
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-lilYellow/10 via-transparent to-transparent"></div>
+
+  <main class="relative min-h-screen">
+    <div class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+      <!-- Hero -->
+      <header class="relative">
+        <div class="flex flex-col items-start gap-6 sm:gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex items-center gap-5 sm:gap-6">
+            <div class="relative">
+              <div class="absolute -inset-4 rounded-full bg-lilYellow/10 blur-2xl"></div>
+              <img
+                class="teddy-float relative h-24 w-24 rounded-3xl object-cover ring-1 ring-lilYellow/30 shadow-lilGlowStrong"
+                src="https://pbs.twimg.com/profile_images/2008042920067092480/nMX6DOaU.jpg"
+                alt="Cute teddy bear avatar for Zeno"
+                loading="eager"
+              />
+            </div>
+
+            <div>
+              <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Zeno</h1>
+              <p class="mt-1 text-zinc-300">Just a lil boi</p>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-sm text-zinc-200 ring-1 ring-white/10">
+                  <span class="text-lilYellow">✨</span>
+                  100% Lil Boi Energy
+                </span>
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-sm text-zinc-200 ring-1 ring-white/10">
+                  <span class="text-lilYellow">🌙</span>
+                  Cute dark vibes
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start gap-3 sm:gap-4">
+            <a
+              class="lil-focus inline-flex items-center justify-center gap-2 rounded-2xl bg-lilYellow/90 px-4 py-3 font-semibold text-[#171717] shadow-lilGlow hover:translate-y-[-1px] hover:bg-lilYellow transition-transform"
+              href="https://x.com/yuceeraph"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Zeno on X (@yuceeraph)"
+            >
+              <span aria-hidden="true">🕊️</span>
+              View on X
+              <span aria-hidden="true" class="text-[#171717]/70">↗</span>
+            </a>
+
+            <div class="flex gap-2">
+              <a href="#about" class="lil-focus inline-flex rounded-xl bg-white/5 px-3 py-2 text-sm text-zinc-200 ring-1 ring-white/10 hover:-translate-y-0.5 hover:bg-white/10 transition-all">About</a>
+              <a href="#vibes" class="lil-focus inline-flex rounded-xl bg-white/5 px-3 py-2 text-sm text-zinc-200 ring-1 ring-white/10 hover:-translate-y-0.5 hover:bg-white/10 transition-all">Vibes</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 h-px w-full bg-gradient-to-r from-white/0 via-white/10 to-white/0"></div>
+      </header>
+
+      <!-- About Me -->
+      <section id="about" class="mt-10 sm:mt-12">
+        <div class="rounded-3xl bg-white/5 ring-1 ring-white/10 p-6 sm:p-7 backdrop-blur">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">About Me</h2>
+            <div class="hidden sm:flex items-center gap-2 text-sm text-zinc-300">
+              <span class="text-lilYellow">💛</span>
+              Real vibes only
+            </div>
+          </div>
+
+          <p class="mt-4 text-zinc-300 leading-relaxed">
+            I'm Zeno, just a lil boi floating through life, posting random vibes and keeping it real on X.
+          </p>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-[#0f0f0f] ring-1 ring-white/10 p-4">
+              <div class="text-sm text-zinc-400">Daily mantra</div>
+              <div class="mt-1 font-semibold text-zinc-100">"grand rising ski"</div>
+            </div>
+            <div class="rounded-2xl bg-[#0f0f0f] ring-1 ring-white/10 p-4">
+              <div class="text-sm text-zinc-400">Let's go</div>
+              <div class="mt-1 font-semibold text-zinc-100">"let's do more"</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What I Do -->
+      <section id="what-i-do" class="mt-8 sm:mt-10">
+        <div class="rounded-3xl bg-white/5 ring-1 ring-white/10 p-6 sm:p-7 backdrop-blur">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">What I Do</h2>
+          <p class="mt-3 text-zinc-300 leading-relaxed">
+            Vibing online, dropping casual thoughts, saying "grand rising ski" and "let's do more"
+            while living that lil boi lifestyle.
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="inline-flex items-center rounded-full bg-white/5 px-3 py-1 text-sm text-zinc-200 ring-1 ring-white/10 hover:-translate-y-0.5 transition-transform">🗣️ Casual thoughts</span>
+            <span class="inline-flex items-center rounded-full bg-white/5 px-3 py-1 text-sm text-zinc-200 ring-1 ring-white/10 hover:-translate-y-0.5 transition-transform">🌙 Soft energy</span>
+            <span class="inline-flex items-center rounded-full bg-white/5 px-3 py-1 text-sm text-zinc-200 ring-1 ring-white/10 hover:-translate-y-0.5 transition-transform">✨ Real vibes</span>
+            <span class="inline-flex items-center rounded-full bg-white/5 px-3 py-1 text-sm text-zinc-200 ring-1 ring-white/10 hover:-translate-y-0.5 transition-transform">🫶 Lil boi energy</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vibe Level -->
+      <section id="vibes" class="mt-8 sm:mt-10">
+        <div class="rounded-3xl bg-white/5 ring-1 ring-white/10 p-6 sm:p-7 backdrop-blur" id="vibeCard">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Vibe Level</h2>
+              <p class="mt-2 text-zinc-300 leading-relaxed">
+                A glowing meter for your daily lil boi calibration.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <div class="text-sm text-zinc-400">Current</div>
+                <div class="text-3xl font-extrabold tracking-tight text-lilYellow" id="vibePercent">0%</div>
+              </div>
+
+              <button
+                type="button"
+                class="lil-focus inline-flex items-center gap-2 rounded-2xl bg-lilYellow/15 px-4 py-3 font-semibold text-lilYellow ring-1 ring-lilYellow/30 hover:-translate-y-0.5 transition-all"
+                id="boostBtn"
+                aria-label="Boost vibe level"
+              >
+                <span aria-hidden="true">🧸</span>
+                Boost
+                <span aria-hidden="true" class="text-zinc-200/70">⚡</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div class="relative overflow-hidden rounded-2xl bg-[#0e0e0e] ring-1 ring-white/10 p-3">
+              <div id="sparkles" class="pointer-events-none absolute inset-0 opacity-0">
+                <span class="sparkle absolute left-[10%] top-[35%] text-lilYellow text-xl" style="animation-delay: 0ms;">✨</span>
+                <span class="sparkle absolute left-[25%] top-[15%] text-lilYellow text-xl" style="animation-delay: 80ms;">✨</span>
+                <span class="sparkle absolute left-[55%] top-[10%] text-lilYellow text-xl" style="animation-delay: 160ms;">✨</span>
+                <span class="sparkle absolute left-[70%] top-[35%] text-lilYellow text-xl" style="animation-delay: 240ms;">✨</span>
+                <span class="sparkle absolute left-[85%] top-[18%] text-lilYellow text-xl" style="animation-delay: 320ms;">✨</span>
+              </div>
+
+              <div class="relative">
+                <div class="h-4 w-full rounded-xl bg-white/5">
+                  <div
+                    id="vibeFill"
+                    class="h-4 rounded-xl bg-gradient-to-r from-lilYellow/70 via-lilYellow to-lilYellow/70 bg-[length:200%_200%] animate-[shimmer_2.2s_linear_infinite] w-0"
+                    aria-hidden="true"
+                    style="transition: width 500ms ease;"
+                  ></div>
+                </div>
+
+                <div class="mt-3 flex items-center justify-between text-xs text-zinc-400">
+                  <span>🧸 sleepy</span>
+                  <span>✨ vibing</span>
+                  <span>🔥 maxed</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2 text-sm text-zinc-300">
+                <span aria-hidden="true">🧸</span>
+                <span>Lil boi squad: <span class="text-zinc-100 font-semibold">always on</span></span>
+              </div>
+              <div class="text-sm text-zinc-400">
+                Tip: hit <span class="text-zinc-200 font-semibold">Boost</span> for a sparkle burst.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-10 sm:mt-14 pb-10 sm:pb-14">
+        <div class="rounded-3xl bg-white/5 ring-1 ring-white/10 p-6 sm:p-7 backdrop-blur">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="text-lilYellow text-xl" aria-hidden="true">🕊️</span>
+              <div>
+                <div class="text-sm text-zinc-400">Find me on X</div>
+                <a
+                  class="lil-focus inline-flex items-center gap-2 text-zinc-100 font-semibold hover:text-lilYellow transition-colors"
+                  href="https://x.com/yuceeraph"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  @yuceeraph <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="text-zinc-400">
+              Made with <span class="text-lilYellow font-semibold">lil boi energy</span> ✨
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const vibeFill = document.getElementById("vibeFill");
+      const vibePercent = document.getElementById("vibePercent");
+      const boostBtn = document.getElementById("boostBtn");
+      const vibeCard = document.getElementById("vibeCard");
+      const sparkles = document.getElementById("sparkles");
+      const sparkleNodes = sparkles ? sparkles.querySelectorAll(".sparkle") : [];
+
+      const TARGET = 100;
+
+      function setVibe(value) {
+        const clamped = Math.max(0, Math.min(110, value));
+        const pct = clamped.toFixed(0);
+        const widthPct = Math.max(0, Math.min(100, pct));
+        vibeFill.style.width = widthPct + "%";
+        vibePercent.textContent = pct + "%";
+      }
+
+      function animateTo(target, durationMs) {
+        if (prefersReducedMotion) {
+          setVibe(target);
+          return;
+        }
+
+        const start = 0;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / durationMs);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = start + (target - start) * eased;
+          setVibe(current);
+          if (t < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function burstSparkles() {
+        if (!sparkles || sparkleNodes.length === 0) return;
+
+        sparkles.style.opacity = "1";
+        vibeCard.classList.add("ring", "ring-lilYellow/30", "shadow-lilGlow");
+
+        sparkleNodes.forEach((node) => {
+          node.style.animation = "sparklePop 900ms ease-out both";
+          void node.offsetWidth;
+        });
+
+        window.setTimeout(() => {
+          sparkles.style.opacity = "0";
+          vibeCard.classList.remove("ring", "ring-lilYellow/30", "shadow-lilGlow");
+        }, 950);
+      }
+
+      function boost() {
+        if (prefersReducedMotion) {
+          setVibe(TARGET);
+          burstSparkles();
+          return;
+        }
+
+        burstSparkles();
+
+        const bumpTo = 105;
+        const backTo = TARGET;
+        const start = Number(vibePercent.textContent.replace("%", "")) || TARGET;
+        const t0 = performance.now();
+        const duration = 260;
+
+        function tickUp(now) {
+          const t = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = start + (bumpTo - start) * eased;
+          setVibe(current);
+          if (t < 1) requestAnimationFrame(tickUp);
+          else {
+            window.setTimeout(() => {
+              const t1 = performance.now();
+              const duration2 = 220;
+              function tickDown(now2) {
+                const t2 = Math.min(1, (now2 - t1) / duration2);
+                const eased2 = 1 - Math.pow(1 - t2, 3);
+                const current2 = bumpTo + (backTo - bumpTo) * eased2;
+                setVibe(current2);
+                if (t2 < 1) requestAnimationFrame(tickDown);
+              }
+              requestAnimationFrame(tickDown);
+            }, 90);
+          }
+        }
+
+        requestAnimationFrame(tickUp);
+      }
+
+      setVibe(0);
+      animateTo(TARGET, 900);
+      boostBtn.addEventListener("click", boost);
+
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href");
+          if (!id || id === "#") return;
+          const target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
